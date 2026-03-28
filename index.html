@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eterno Digital · Webs de Boda Personalizadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'><path d='M20 34C20 34 2 22 2 11C2 6 6 2 11 2C14.5 2 17.5 4 20 7C22.5 4 25.5 2 29 2C34 2 38 6 38 11C38 22 20 34 20 34Z' fill='%23C9A96E'/></svg>">
+  <style>
+    /* ==================== CSS VARIABLES ==================== */
+    :root {
+      --dark: #2C1520;
+      --gold: #C9A96E;
+      --pink-rose: #B5526A;
+      --light-rose: #C4899A;
+      --soft-pink: #E8C4CC;
+      --dark-mauve: #5C2D3E;
+      --medium-mauve: #8B5168;
+      --muted: #7A5A62;
+      --cream: #F9F4F0;
+      --white: #FFFFFF;
+      --gold-dark: #A8854A;
+    }
+
+    /* ==================== RESET & BASE ==================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Calibri', 'Arial', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ==================== INVITATION OVERLAY ==================== */
+    body.invitation-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    body.invitation-locked .hero-brand,
+    body.invitation-locked .hero-title,
+    body.invitation-locked .hero-title-italic,
+    body.invitation-locked .hero-subtitle,
+    body.invitation-locked .hero-cta,
+    body.invitation-locked .hero-scroll-hint {
+      animation-play-state: paused;
+    }
+
+    .invitation-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background:
+        radial-gradient(circle at top, rgba(181,82,106,0.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(201,169,110,0.12), transparent 32%),
+        linear-gradient(135deg, #2C1520 0%, #3b1d2b 50%, #2C1520 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    body.invitation-open .invitation-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .invitation-scene {
+      width: min(92vw, 680px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      perspective: 1600px;
+      transition: transform 0.7s ease, opacity 0.7s ease;
+    }
+
+    body.invitation-open .invitation-scene {
+      transform: translateY(-20px) scale(0.98);
+      opacity: 0;
+    }
+
+    .invitation-intro {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    .invitation-hint {
+      font-size: 0.9rem;
+      color: var(--soft-pink);
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(88vw, 560px);
+      aspect-ratio: 1.45 / 1;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,0.35));
+      transform-style: preserve-3d;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.invitation-opening .envelope-wrap {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .invitation-letter {
+      position: absolute;
+      left: 50%;
+      bottom: 8%;
+      width: 78%;
+      height: 74%;
+      transform: translateX(-50%) translateY(16%);
+      background: linear-gradient(180deg, #ffffff, var(--cream));
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      box-shadow: 0 14px 30px rgba(44,21,32,0.15);
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      z-index: 1;
+    }
+
+    body.invitation-opening .invitation-letter {
+      transform: translateX(-50%) translateY(-34%);
+    }
+
+    .letter-brand {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      font-weight: 700;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    .letter-divider {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .letter-subtitle {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--medium-mauve);
+      text-align: center;
+    }
+
+    .envelope-back {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72%;
+      background: linear-gradient(180deg, #f8ede4, #f1e0cf);
+      border-radius: 0 0 22px 22px;
+      z-index: 2;
+    }
+
+    .envelope-front-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 38%;
+      background: linear-gradient(180deg, #f4e3d3, #ead3bf);
+      border-radius: 0 0 22px 22px;
+      z-index: 4;
+    }
+
+    .envelope-front-left {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50.2%;
+      height: 72%;
+      background: linear-gradient(180deg, #f7e7d7, #ecd7c4);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      z-index: 5;
+    }
+
+    .envelope-front-right {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 50.2%;
+      height: 72%;
+      background: linear-gradient(180deg, #f3e3d3, #e8d1bc);
+      clip-path: polygon(100% 0, 100% 100%, 0 50%);
+      z-index: 5;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #fdf3ea, #edd9c8);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+      z-index: 6;
+    }
+
+    body.invitation-opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -10%);
+      width: 116px;
+      height: 116px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #d96767 0%, #b82134 45%, #7b1023 100%);
+      box-shadow:
+        0 12px 30px rgba(123,16,35,0.35),
+        inset 0 2px 6px rgba(255,255,255,0.25),
+        inset 0 -8px 16px rgba(0,0,0,0.25);
+      display: grid;
+      place-items: center;
+      z-index: 7;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -10%) scale(1.04);
+      box-shadow:
+        0 16px 36px rgba(123,16,35,0.42),
+        inset 0 2px 6px rgba(255,255,255,0.25),
+        inset 0 -8px 16px rgba(0,0,0,0.25);
+    }
+
+    body.invitation-opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -10%) scale(0.7);
+    }
+
+    .wax-seal-inner {
+      position: relative;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.78rem;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff7f1;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .invitation-overlay {
+        padding: 1.2rem;
+      }
+
+      .envelope-wrap {
+        width: 100%;
+        aspect-ratio: 1.25 / 1;
+      }
+
+      .invitation-letter {
+        width: 82%;
+        height: 72%;
+        padding: 1.4rem 1rem;
+      }
+
+      .wax-seal {
+        width: 92px;
+        height: 92px;
+      }
+
+      .wax-seal-inner {
+        font-size: 0.66rem;
+      }
+
+      .invitation-intro {
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+      }
+
+      .invitation-hint {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* ==================== INVITATION CLICK FIX ==================== */
+    .envelope-back,
+    .envelope-flap,
+    .envelope-front-bottom,
+    .envelope-front-left,
+    .envelope-front-right,
+    .invitation-letter {
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* ==================== SCROLLBAR ==================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 2rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translateY(-100%);
+      transition: transform 0.4s ease, background 0.4s ease, backdrop-filter 0.4s ease;
+    }
+
+    .navbar.visible {
+      transform: translateY(0);
+      background: rgba(44, 21, 32, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .nav-brand .nav-heart { width: 24px; height: 24px; }
+
+    .nav-brand span {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--soft-pink);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--dark) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover { background: #e0bb7c !important; transform: scale(1.04); }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0 6%;
+    }
+
+    /* Gold vertical bar */
+    .hero::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(to bottom, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    }
+
+    /* Decorative circles */
+    .hero-circle-1 {
+      position: absolute;
+      right: -8%;
+      top: -15%;
+      width: 50vmin;
+      height: 50vmin;
+      border-radius: 50%;
+      background: var(--dark-mauve);
+      opacity: 0.9;
+      animation: float1 8s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .hero-circle-2 {
+      position: absolute;
+      right: 2%;
+      bottom: -10%;
+      width: 33vmin;
+      height: 33vmin;
+      border-radius: 50%;
+      background: var(--medium-mauve);
+      opacity: 0.7;
+      animation: float2 10s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .hero-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: sparkle var(--dur) linear var(--delay) infinite;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: translateY(0) scale(0); }
+      20% { opacity: 0.8; transform: translateY(-20px) scale(1); }
+      80% { opacity: 0.4; transform: translateY(-60px) scale(0.5); }
+      100% { opacity: 0; transform: translateY(-90px) scale(0); }
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(-20px, 15px) rotate(5deg); }
+      66% { transform: translate(10px, -20px) rotate(-3deg); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-15px, -25px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-heart { width: 36px; height: 36px; flex-shrink: 0; }
+
+    .hero-brand-name {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--white);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .hero-title-italic {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--light-rose);
+      display: block;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .hero-subtitle {
+      margin-top: 2rem;
+      font-family: 'Calibri', Arial, sans-serif;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--soft-pink);
+      line-height: 1.7;
+      max-width: 520px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s ease 1s forwards;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: rgba(255,255,255,0.35);
+      transform: skewX(-20deg);
+      animation: shimmer 3s ease-in-out 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -60%; opacity: 0; }
+      10% { opacity: 1; }
+      50% { left: 120%; opacity: 0.5; }
+      100% { left: 120%; opacity: 0; }
+    }
+
+    .btn-gold:hover {
+      background: #e0bb7c;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(201, 169, 110, 0.4);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 6%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.4s forwards;
+    }
+
+    .scroll-text {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out 2s infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      51% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== SECTION COMMONS ==================== */
+    section { position: relative; overflow: hidden; }
+
+    .section-label {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    /* Fallback: visible by default when JS is blocked/limited (common in some mobile viewers). */
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js-enabled .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js-enabled .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js-enabled .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* ==================== EL PROBLEMA ==================== */
+    .problema {
+      background: var(--cream);
+      padding: 7rem 6%;
+    }
+
+    .problema-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--pink-rose);
+    }
+
+    .problema .section-label { color: var(--pink-rose); }
+    .problema .section-title { color: var(--dark); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .problem-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 24px rgba(44,21,32,0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      border-bottom: 4px solid transparent;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(44,21,32,0.15);
+      border-bottom-color: var(--pink-rose);
+    }
+
+    .problem-card .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .problem-card h3 {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .problem-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Stagger delays */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+
+    /* ==================== LA SOLUCIÓN ==================== */
+    .solucion {
+      background: var(--dark);
+      padding: 7rem 6%;
+    }
+
+    .solucion-circle {
+      position: absolute;
+      top: -15%;
+      right: -8%;
+      width: 40vmin;
+      height: 40vmin;
+      border-radius: 50%;
+      background: var(--medium-mauve);
+      opacity: 0.5;
+      animation: float1 10s ease-in-out infinite;
+    }
+
+    .solucion .section-label { color: var(--gold); }
+    .solucion .section-title { color: var(--white); }
+    .solucion .section-subtitle { color: var(--soft-pink); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-top: 3rem;
+      max-width: 700px;
+    }
+
+    .feature-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      font-family: 'Calibri', Arial, sans-serif;
+      font-size: 1rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+
+    .feature-pill:hover {
+      background: rgba(201,169,110,0.12);
+      border-color: var(--gold);
+      transform: translateX(6px);
+    }
+
+    .feature-pill .pill-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+    /* ==================== EL PRODUCTO ==================== */
+    .producto {
+      background: var(--cream);
+      padding: 7rem 6%;
+    }
+
+    .producto .section-label { color: var(--pink-rose); }
+    .producto .section-title { color: var(--dark); }
+
+    .product-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+      margin-top: 3.5rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 4px 20px rgba(44,21,32,0.07);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--pink-rose), var(--gold));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover::before { transform: scaleX(1); }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 45px rgba(44,21,32,0.14);
+    }
+
+    .product-card .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .product-card h3 {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ==================== PANEL NOVIOS ==================== */
+    .panel {
+      background: var(--dark);
+      padding: 7rem 6%;
+    }
+
+    .panel-circle {
+      position: absolute;
+      bottom: -15%;
+      left: -10%;
+      width: 45vmin;
+      height: 45vmin;
+      border-radius: 50%;
+      background: var(--dark-mauve);
+      opacity: 0.5;
+      animation: float2 12s ease-in-out infinite;
+    }
+
+    .panel .section-label { color: var(--gold); }
+    .panel .section-title { color: var(--white); }
+    .panel .section-subtitle { color: var(--soft-pink); }
+
+    .panel-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3.5rem;
+      align-items: center;
+    }
+
+    .panel-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .panel-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 1.05rem;
+      color: var(--soft-pink);
+      line-height: 1.5;
+    }
+
+    .panel-bullets li .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-rose), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: white;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Dashboard mockup */
+    .dashboard-card {
+      background: linear-gradient(145deg, #3d1e2c, #2C1520);
+      border: 1px solid rgba(201,169,110,0.25);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dashboard-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--pink-rose), var(--gold));
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .dash-header .dash-heart { width: 20px; height: 20px; }
+
+    .dash-header h4 {
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 1rem 0.8rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .stat-number.gold { color: var(--gold); }
+    .stat-number.green { color: #7ecba1; }
+    .stat-number.amber { color: #f5c272; }
+
+    .stat-label {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft-pink);
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .dash-table-title {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--light-rose);
+      margin-bottom: 0.8rem;
+    }
+
+    .dash-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .dash-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .dash-table tr:last-child { border-bottom: none; }
+
+    .dash-table td {
+      font-size: 0.88rem;
+      color: var(--soft-pink);
+      padding: 0.6rem 0.5rem;
+    }
+
+    .dash-table td:first-child { color: var(--white); font-weight: 600; }
+
+    .menu-badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge-carne { background: rgba(181,82,106,0.25); color: var(--pink-rose); }
+    .badge-pescado { background: rgba(100,150,200,0.2); color: #88b8e8; }
+    .badge-veg { background: rgba(120,200,130,0.2); color: #82c991; }
+    .badge-nd { background: rgba(255,255,255,0.08); color: var(--muted); }
+
+    /* ==================== PARA LA FINCA ==================== */
+    .finca {
+      background: var(--cream);
+      padding: 7rem 6%;
+    }
+
+    .finca .section-label { color: var(--pink-rose); }
+    .finca .section-title { color: var(--dark); }
+
+    .finca-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .finca-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 4px 20px rgba(44,21,32,0.07);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .finca-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(44,21,32,0.14);
+    }
+
+    .finca-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fdf0f4, #f7e8d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .finca-card h3 {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .finca-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ==================== MODELO COLABORACIÓN ==================== */
+    .modelo {
+      background: var(--dark);
+      padding: 7rem 6%;
+    }
+
+    .modelo .section-label { color: var(--gold); }
+    .modelo .section-title { color: var(--white); }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 3.5rem;
+      position: relative;
+    }
+
+    .steps-row::before {
+      content: '';
+      position: absolute;
+      top: 2.4rem;
+      left: calc(16.66% + 1rem);
+      right: calc(16.66% + 1rem);
+      height: 2px;
+      background: linear-gradient(to right, var(--pink-rose), var(--gold));
+    }
+
+    .step {
+      padding: 0 1.5rem;
+      position: relative;
+    }
+
+    .step-num-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-num {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--dark-mauve), var(--medium-mauve));
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--gold);
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .step:hover .step-num {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(201,169,110,0.4);
+    }
+
+    .step h3 {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.7rem;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--soft-pink);
+      text-align: center;
+      line-height: 1.65;
+    }
+
+    /* Pricing box */
+    .pricing-box {
+      margin-top: 4rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pricing-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(135deg, transparent, rgba(201,169,110,0.05));
+    }
+
+    .price-item {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      position: relative;
+    }
+
+    .price-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .price-label {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--soft-pink);
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .price-value {
+      font-family: Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      display: block;
+    }
+
+    .price-value.regular { color: var(--soft-pink); }
+    .price-value.suggested { color: var(--white); }
+    .price-value.margin { color: var(--gold); }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    /* ==================== POTENCIAL INGRESOS ==================== */
+    .ingresos {
+      background: var(--cream);
+      padding: 7rem 6%;
+    }
+
+    .ingresos .section-label { color: var(--pink-rose); }
+    .ingresos .section-title { color: var(--dark); }
+
+    .ingresos-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3.5rem;
+      align-items: center;
+    }
+
+    .ingreso-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .ingreso-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid rgba(44,21,32,0.08);
+      transition: background 0.25s;
+    }
+
+    .ingreso-row:first-child { border-radius: 16px 16px 0 0; }
+    .ingreso-row:last-child { border-radius: 0 0 16px 16px; border-bottom: none; }
+    .ingreso-row:hover { background: rgba(44,21,32,0.04); }
+
+    .ingreso-key {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ingreso-val {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .ingreso-val.highlight {
+      font-size: 1.6rem;
+      color: var(--pink-rose);
+    }
+
+    .ingresos-note {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* Visual side */
+    .ingresos-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bar-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .bar-label {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      min-width: 80px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(44,21,32,0.1);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(to right, var(--pink-rose), var(--gold));
+      width: 0;
+      transition: width 1.5s cubic-bezier(0.2, 1, 0.4, 1);
+    }
+
+    .bar-val {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--dark);
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .ingreso-total-box {
+      background: linear-gradient(135deg, var(--dark), #3d1e2c);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    .ingreso-total-box p {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--soft-pink);
+      margin-bottom: 0.5rem;
+    }
+
+    .ingreso-total-val {
+      font-family: Georgia, serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+
+    .ingreso-total-sub {
+      font-size: 0.8rem;
+      color: var(--light-rose);
+      margin-top: 0.3rem;
+    }
+
+    /* ==================== CTA / FOOTER ==================== */
+    .cta-section {
+      background: var(--dark);
+      padding: 8rem 6% 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-circle-1 {
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 50vmin;
+      height: 50vmin;
+      border-radius: 50%;
+      background: var(--dark-mauve);
+      opacity: 0.4;
+    }
+
+    .cta-circle-2 {
+      position: absolute;
+      bottom: -15%;
+      right: -8%;
+      width: 40vmin;
+      height: 40vmin;
+      border-radius: 50%;
+      background: var(--medium-mauve);
+      opacity: 0.35;
+    }
+
+    .cta-label {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--soft-pink);
+      max-width: 550px;
+      margin: 0 auto 3rem;
+      line-height: 1.75;
+    }
+
+    .cta-btn-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      border: 2px solid var(--gold);
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,169,110,0.1);
+      transform: translateY(-2px);
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 5rem auto 3rem;
+    }
+
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .footer-heart { width: 22px; height: 22px; }
+
+    .footer-brand-text {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .footer-tagline {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      .panel-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .ingresos-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .steps-row { grid-template-columns: 1fr; }
+      .steps-row::before { display: none; }
+      .step { padding: 0; margin-bottom: 2rem; }
+      .step-num-wrap { justify-content: flex-start; }
+      .pricing-box { grid-template-columns: 1fr; }
+      .price-item:not(:last-child)::after { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 0 5%; }
+      .hero-title { font-size: 2.6rem; }
+      .hero-title-italic { font-size: 2.6rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .product-cards { grid-template-columns: 1fr; }
+      .finca-cards { grid-template-columns: 1fr; }
+      .dash-stats { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    }
+
+    /* ==================== SPECIAL GLOW ==================== */
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(201,169,110,0.3); }
+      50% { box-shadow: 0 0 40px rgba(201,169,110,0.6), 0 0 80px rgba(201,169,110,0.2); }
+    }
+
+    .glow { animation: glow-pulse 3s ease-in-out infinite; }
+
+    /* Gold line separator between dark sections */
+    .gold-separator {
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), var(--pink-rose), var(--gold), transparent);
+    }
+
+    /* ==================== ANIMATED GRADIENT HERO OVERLAY ==================== */
+    .hero-gradient-mesh {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 60% 50%, rgba(92,45,62,0.4) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(181,82,106,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(201,169,110,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ==================== SECTION DIVIDER ORNAMENT ==================== */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, currentColor);
+      opacity: 0.2;
+    }
+
+    .ornament-line.right {
+      background: linear-gradient(to left, transparent, currentColor);
+    }
+
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      border: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    /* ==================== TYPING CURSOR ==================== */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ==================== GLASS CARD EFFECT ==================== */
+    .glass {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ==================== SCROLL PROGRESS BAR ==================== */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--pink-rose), var(--gold));
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ==================== MOBILE NAV MENU ==================== */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 900px) {
+      .nav-hamburger { display: flex; }
+    }
+
+    /* ==================== PULSE DOT ==================== */
+    @keyframes pulse-dot {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    .pulse-dot {
+      position: relative;
+      display: inline-block;
+    }
+
+    .pulse-dot::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      transform: translate(-50%, -50%);
+      animation: pulse-dot 1.5s ease-out infinite;
+    }
+
+    /* ==================== ACTIVE SECTION INDICATOR ==================== */
+    .step.active-step .step-num {
+      background: linear-gradient(135deg, var(--pink-rose), var(--gold));
+      color: var(--dark);
+    }
+
+  </style>
+</head>
+<body class="invitation-locked">
+
+    <!-- ==================== INVITATION OVERLAY ==================== -->
+  <div class="invitation-overlay" id="invitationOverlay">
+    <div class="invitation-scene">
+      <p class="invitation-intro">Una invitación para descubrir la experiencia</p>
+
+      <div class="envelope-wrap">
+        <div class="invitation-letter">
+          <span class="letter-brand">Eterno Digital</span>
+          <span class="letter-divider"></span>
+          <span class="letter-subtitle">Wedding Planner</span>
+        </div>
+
+        <div class="envelope-back"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front-bottom"></div>
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+
+        <button class="wax-seal" id="waxSeal" type="button" aria-label="Abrir invitación" onclick="openInvitation(event)">
+          <span class="wax-seal-inner">Eterno<br>Digital</span>
+        </button>
+      </div>
+
+      <p class="invitation-hint">Pulsa el sello para abrir la invitación</p>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand">
+      <svg class="nav-heart" viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 34C20 34 2 22 2 11C2 6 6 2 11 2C14.5 2 17.5 4 20 7C22.5 4 25.5 2 29 2C34 2 38 6 38 11C38 22 20 34 20 34Z" fill="#C9A96E"/>
+      </svg>
+      <span>Eterno Digital</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problema">El Problema</a></li>
+      <li><a href="#solucion">La Solución</a></li>
+      <li><a href="#finca">Para la Finca</a></li>
+      <li><a href="#modelo">Colaboración</a></li>
+      <li><a href="#cta" class="nav-cta">Ver Demo →</a></li>
+    </ul>
+  </nav>
+
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <!-- Gradient mesh -->
+    <div class="hero-gradient-mesh"></div>
+    <!-- Decorative circles -->
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+
+    <!-- Sparkles -->
+    <div class="hero-sparkles" id="sparkles"></div>
+
+    <div class="hero-content">
+      <!-- Brand -->
+      <div class="hero-brand">
+        <svg class="hero-heart" viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 34C20 34 2 22 2 11C2 6 6 2 11 2C14.5 2 17.5 4 20 7C22.5 4 25.5 2 29 2C34 2 38 6 38 11C38 22 20 34 20 34Z" fill="#C9A96E"/>
+        </svg>
+        <span class="hero-brand-name">Eterno Digital</span>
+      </div>
+
+      <!-- Main title -->
+      <h1 class="hero-title">Webs de Boda
+        <span class="hero-title-italic">Personalizadas</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="hero-subtitle">La herramienta que transforma la experiencia de los novios y sus invitados.</p>
+
+      <!-- CTA -->
+      <div class="hero-cta">
+        <a href="#cta" class="btn-gold glow">
+          Ver demo en vivo
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ==================== EL PROBLEMA ==================== -->
+  <div class="gold-separator"></div>
+  <section class="problema" id="problema">
+    <div class="problema-top-bar"></div>
+
+    <div class="reveal">
+      <span class="section-label" style="color:#B5526A;">El Problema</span>
+      <h2 class="section-title">Organizar una boda<br>es caótico</h2>
+    </div>
+
+    <div class="cards-grid">
+      <div class="problem-card reveal stagger-1">
+        <span class="card-icon">📍</span>
+        <h3>Información dispersa</h3>
+        <p>Los invitados no saben cómo llegar, dónde alojarse, ni los horarios.</p>
+      </div>
+      <div class="problem-card reveal stagger-2">
+        <span class="card-icon">📋</span>
+        <h3>Confirmaciones caóticas</h3>
+        <p>Los novios gestionan el RSVP por WhatsApp, email y llamadas.</p>
+      </div>
+      <div class="problem-card reveal stagger-3">
+        <span class="card-icon">🚫</span>
+        <h3>Sin herramienta digital</h3>
+        <p>No existe un lugar centralizado para toda la info de la boda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LA SOLUCIÓN ==================== -->
+  <div class="gold-separator"></div>
+  <section class="solucion" id="solucion">
+    <div class="solucion-circle"></div>
+
+    <div class="reveal">
+      <span class="section-label">La Solución</span>
+      <h2 class="section-title">Una web de boda<br>personalizada</h2>
+      <p class="section-subtitle">Todo lo que los novios necesitan en un único sitio, accesible para todos sus invitados con un simple QR.</p>
+    </div>
+
+    <div class="features-grid" style="margin-top:3rem;">
+      <div class="feature-pill reveal stagger-1">
+        <span class="pill-icon">📍</span> Ubicación e indicaciones
+      </div>
+      <div class="feature-pill reveal stagger-2">
+        <span class="pill-icon">🗓</span> Horarios del día
+      </div>
+      <div class="feature-pill reveal stagger-3">
+        <span class="pill-icon">✅</span> Confirmación de asistencia
+      </div>
+      <div class="feature-pill reveal stagger-4">
+        <span class="pill-icon">🏨</span> Hoteles recomendados
+      </div>
+      <div class="feature-pill reveal stagger-5">
+        <span class="pill-icon">📸</span> Galería de fotos
+      </div>
+      <div class="feature-pill reveal stagger-6">
+        <span class="pill-icon">💌</span> Código QR en invitación
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EL PRODUCTO ==================== -->
+  <div class="gold-separator"></div>
+  <section class="producto" id="producto">
+    <div class="reveal">
+      <span class="section-label" style="color:#B5526A;">El Producto</span>
+      <h2 class="section-title">Todo incluido<br>en cada web</h2>
+    </div>
+
+    <div class="product-cards">
+      <div class="product-card reveal stagger-1">
+        <span class="card-icon">🎨</span>
+        <h3>Web personalizada</h3>
+        <p>Diseño único con los colores y estilo de cada boda.</p>
+      </div>
+      <div class="product-card reveal stagger-2">
+        <span class="card-icon">🗺</span>
+        <h3>Mapas e indicaciones</h3>
+        <p>Rutas para llegar a la finca desde cualquier punto.</p>
+      </div>
+      <div class="product-card reveal stagger-3">
+        <span class="card-icon">✅</span>
+        <h3>RSVP online</h3>
+        <p>Confirmación de asistencia digital con menú.</p>
+      </div>
+      <div class="product-card reveal stagger-4">
+        <span class="card-icon">📅</span>
+        <h3>Programa del día</h3>
+        <p>Horarios y momentos clave de la celebración.</p>
+      </div>
+      <div class="product-card reveal stagger-5">
+        <span class="card-icon">📱</span>
+        <h3>Código QR</h3>
+        <p>Imprimible en invitaciones físicas para acceso rápido.</p>
+      </div>
+      <div class="product-card reveal stagger-6">
+        <span class="card-icon">📊</span>
+        <h3>Panel para novios</h3>
+        <p>Dashboard para gestionar confirmaciones en tiempo real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL NOVIOS ==================== -->
+  <div class="gold-separator"></div>
+  <section class="panel" id="panel">
+    <div class="panel-circle"></div>
+
+    <div class="reveal">
+      <span class="section-label">Panel para Novios</span>
+      <h2 class="section-title">Control total<br>en tiempo real</h2>
+      <p class="section-subtitle">Los novios tienen acceso a su propio dashboard para gestionar todos los aspectos de su boda digital.</p>
+    </div>
+
+    <div class="panel-layout">
+      <!-- Bullets -->
+      <ul class="panel-bullets reveal-left">
+        <li>
+          <span class="check">✓</span>
+          Ver quién ha confirmado asistencia
+        </li>
+        <li>
+          <span class="check">✓</span>
+          Conocer las preferencias de menú
+        </li>
+        <li>
+          <span class="check">✓</span>
+          Actualizar información en tiempo real
+        </li>
+        <li>
+          <span class="check">✓</span>
+          Acceder al QR para imprimir
+        </li>
+      </ul>
+
+      <!-- Dashboard mockup -->
+      <div class="dashboard-card reveal-right">
+        <div class="dash-header">
+          <svg class="dash-heart" viewBox="0 0 40 36" fill="none">
+            <path d="M20 34C20 34 2 22 2 11C2 6 6 2 11 2C14.5 2 17.5 4 20 7C22.5 4 25.5 2 29 2C34 2 38 6 38 11C38 22 20 34 20 34Z" fill="#C9A96E"/>
+          </svg>
+          <h4>Panel de Laura &amp; Miguel</h4>
+        </div>
+
+        <div class="dash-stats">
+          <div class="stat-box">
+            <span class="stat-number gold">120</span>
+            <span class="stat-label">Invitados</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number green">87</span>
+            <span class="stat-label">Confirmados</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number amber">33</span>
+            <span class="stat-label">Pendientes</span>
+          </div>
+        </div>
+
+        <p class="dash-table-title">Lista de confirmaciones</p>
+        <table class="dash-table">
+          <tr>
+            <td>Ana García</td>
+            <td><span class="menu-badge badge-carne">Carne</span></td>
+          </tr>
+          <tr>
+            <td>Carlos López</td>
+            <td><span class="menu-badge badge-pescado">Pescado</span></td>
+          </tr>
+          <tr>
+            <td>María Pérez</td>
+            <td><span class="menu-badge badge-veg">Vegetariano</span></td>
+          </tr>
+          <tr>
+            <td>Javier Ruiz</td>
+            <td><span class="menu-badge badge-nd">—</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PARA LA FINCA ==================== -->
+  <div class="gold-separator"></div>
+  <section class="finca" id="finca">
+    <div class="reveal">
+      <span class="section-label" style="color:#B5526A;">Para la Finca</span>
+      <h2 class="section-title">Un extra que<br>te diferencia</h2>
+    </div>
+
+    <div class="finca-cards">
+      <div class="finca-card reveal stagger-1">
+        <div class="finca-icon-wrap">💰</div>
+        <h3>Ingresos adicionales</h3>
+        <p>Cada web contratada genera un margen directo para tu negocio sin ningún trabajo extra.</p>
+      </div>
+      <div class="finca-card reveal stagger-2">
+        <div class="finca-icon-wrap">⭐</div>
+        <h3>Experiencia premium</h3>
+        <p>Ofrecer webs de boda te posiciona como un servicio de alto nivel que cuida cada detalle.</p>
+      </div>
+      <div class="finca-card reveal stagger-3">
+        <div class="finca-icon-wrap">🏆</div>
+        <h3>Diferenciación real</h3>
+        <p>Pocos ofrecen este servicio, lo que supone una clara ventaja competitiva frente a la competencia.</p>
+      </div>
+      <div class="finca-card reveal stagger-4">
+        <div class="finca-icon-wrap">🛡</div>
+        <h3>Sin riesgo</h3>
+        <p>Solo lo ofreces si la pareja lo quiere. Nosotros nos encargamos de todo el trabajo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODELO COLABORACIÓN ==================== -->
+  <div class="gold-separator"></div>
+  <section class="modelo" id="modelo">
+    <div class="reveal">
+      <span class="section-label">Modelo de Colaboración</span>
+      <h2 class="section-title">Sencillo, sin riesgo<br>y rentable</h2>
+    </div>
+
+    <div class="steps-row">
+      <div class="step reveal stagger-1">
+        <div class="step-num-wrap">
+          <div class="step-num">01</div>
+        </div>
+        <h3>Ofreces la web a tus parejas</h3>
+        <p>Cuando hables de la organización, mencionas que pueden tener una web personalizada como extra.</p>
+      </div>
+      <div class="step reveal stagger-2">
+        <div class="step-num-wrap">
+          <div class="step-num">02</div>
+        </div>
+        <h3>La pareja confirma su interés</h3>
+        <p>Si les interesa, nos pones en contacto. Tú no haces nada más.</p>
+      </div>
+      <div class="step reveal stagger-3">
+        <div class="step-num-wrap">
+          <div class="step-num">03</div>
+        </div>
+        <h3>Nosotros lo hacemos todo</h3>
+        <p>Creamos la web completa con ellos y coordinamos todos los detalles.</p>
+      </div>
+    </div>
+
+    <!-- Pricing box -->
+    <div class="pricing-box reveal">
+      <div class="price-item">
+        <span class="price-label">Precio colaborador</span>
+        <span class="price-value regular">150 €</span>
+        <span class="price-note">Lo que tú pagas</span>
+      </div>
+      <div class="price-item">
+        <span class="price-label">Precio sugerido</span>
+        <span class="price-value suggested">200–220 €</span>
+        <span class="price-note">Lo que cobra al cliente</span>
+      </div>
+      <div class="price-item">
+        <span class="price-label">Tu margen</span>
+        <span class="price-value margin">50–70 €</span>
+        <span class="price-note">Por cada boda · sin esfuerzo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POTENCIAL INGRESOS ==================== -->
+  <div class="gold-separator"></div>
+  <section class="ingresos" id="ingresos">
+    <div class="reveal">
+      <span class="section-label" style="color:#B5526A;">Potencial de Ingresos</span>
+      <h2 class="section-title">Un ejemplo realista<br>para ti</h2>
+    </div>
+
+    <div class="ingresos-layout">
+      <!-- Table -->
+      <div>
+        <div class="ingreso-rows reveal-left" style="background:white; border-radius:20px; box-shadow: 0 4px 24px rgba(44,21,32,0.08);">
+          <div class="ingreso-row">
+            <span class="ingreso-key">Bodas al año</span>
+            <span class="ingreso-val">25–40 bodas</span>
+          </div>
+          <div class="ingreso-row">
+            <span class="ingreso-key">Contratan la web</span>
+            <span class="ingreso-val">~30%</span>
+          </div>
+          <div class="ingreso-row">
+            <span class="ingreso-key">Webs vendidas/año</span>
+            <span class="ingreso-val">8–12 webs</span>
+          </div>
+          <div class="ingreso-row">
+            <span class="ingreso-key">Margen por web</span>
+            <span class="ingreso-val">50–70 €</span>
+          </div>
+          <div class="ingreso-row" style="background: linear-gradient(to right, rgba(181,82,106,0.05), rgba(201,169,110,0.08));">
+            <span class="ingreso-key" style="color:#B5526A; font-weight:800;">Ingresos adicionales</span>
+            <span class="ingreso-val highlight" data-target-range="840">400–840 €/año</span>
+          </div>
+        </div>
+        <p class="ingresos-note reveal">
+          💡 Y sin ningún esfuerzo extra: solo mencionarlo a tus parejas cuando corresponda.
+        </p>
+      </div>
+
+      <!-- Visual bars -->
+      <div class="ingresos-visual reveal-right">
+        <div class="bar-item">
+          <span class="bar-label">Bodas</span>
+          <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+          <span class="bar-val">40</span>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">Interesan</span>
+          <div class="bar-track"><div class="bar-fill" data-width="30"></div></div>
+          <span class="bar-val">30%</span>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">Webs</span>
+          <div class="bar-track"><div class="bar-fill" data-width="30"></div></div>
+          <span class="bar-val">12</span>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">Margen</span>
+          <div class="bar-track"><div class="bar-fill" data-width="70"></div></div>
+          <span class="bar-val">70 €</span>
+        </div>
+
+        <div class="ingreso-total-box">
+          <p>Ingresos anuales adicionales</p>
+          <span class="ingreso-total-val">840 €</span>
+          <span class="ingreso-total-sub">Con solo 12 webs vendidas · sin trabajo extra</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA / FOOTER ==================== -->
+  <div class="gold-separator"></div>
+  <section class="cta-section" id="cta">
+    <div class="cta-circle-1"></div>
+    <div class="cta-circle-2"></div>
+
+    <div style="position:relative; z-index:1;">
+      <p class="cta-label reveal">¿Listo para empezar?</p>
+      <h2 class="cta-title reveal">¿Empezamos?</h2>
+      <p class="cta-subtitle reveal">Accede a la web de ejemplo y al panel para novios para ver cómo funciona todo en tiempo real.</p>
+
+      <div class="cta-btn-wrap reveal">
+        <a href="#" class="btn-gold glow">
+          Ver demo en vivo
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#solucion" class="btn-outline">Explorar la solución</a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <svg class="footer-heart" viewBox="0 0 40 36" fill="none">
+          <path d="M20 34C20 34 2 22 2 11C2 6 6 2 11 2C14.5 2 17.5 4 20 7C22.5 4 25.5 2 29 2C34 2 38 6 38 11C38 22 20 34 20 34Z" fill="#C9A96E"/>
+        </svg>
+        <span class="footer-brand-text">Eterno Digital</span>
+      </div>
+      <span class="footer-tagline">Webs de boda personalizadas · Hecho con amor ❤️</span>
+    </footer>
+  </section>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mark JS-enabled mode so reveal animations are progressive enhancement.
+    document.documentElement.classList.add('js-enabled');
+
+    // ==================== INVITATION OPEN ====================
+    const bodyEl = document.body;
+
+    function openInvitation(e) {
+      if (e) e.preventDefault();
+      if (!bodyEl) return;
+      if (bodyEl.classList.contains('invitation-opening') || bodyEl.classList.contains('invitation-open')) return;
+
+      bodyEl.classList.add('invitation-opening');
+
+      window.setTimeout(() => {
+        bodyEl.classList.remove('invitation-locked');
+        bodyEl.classList.add('invitation-open');
+      }, 1050);
+    }
+
+    // Auto-open invitation shortly after load to avoid mobile tap issues.
+    window.setTimeout(() => {
+      openInvitation();
+    }, 2000);
+
+    window.openInvitation = openInvitation;
+
+    // ==================== SPARKLES ====================
+    (function createSparkles() {
+      const container = document.getElementById('sparkles');
+      const colors = ['#C9A96E', '#E8C4CC', '#C4899A', '#FFFFFF'];
+      for (let i = 0; i < 35; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.cssText = `
+          left: ${Math.random() * 70}%;
+          top: ${Math.random() * 100}%;
+          --dur: ${3 + Math.random() * 5}s;
+          --delay: ${Math.random() * 6}s;
+          width: ${1 + Math.random() * 3}px;
+          height: ${1 + Math.random() * 3}px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+        `;
+        container.appendChild(s);
+      }
+    })();
+
+    // ==================== NAVBAR ====================
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 80) {
+        navbar.classList.add('visible');
+      } else {
+        navbar.classList.remove('visible');
+      }
+      lastScroll = y;
+    }, { passive: true });
+
+    // ==================== INTERSECTION OBSERVER ====================
+    const observerConfig = { threshold: 0.15, rootMargin: '0px 0px -60px 0px' };
+
+    // Reveal elements
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, observerConfig);
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+        revealObserver.observe(el);
+      });
+    } else {
+      // Fallback for browsers/webviews without IntersectionObserver.
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+        el.classList.add('visible');
+      });
+    }
+
+    // ==================== NUMBER COUNTERS ====================
+    function animateCount(el) {
+      const target = parseInt(el.dataset.target);
+      if (isNaN(target)) return;
+      const duration = 1800;
+      const start = performance.now();
+      const update = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(update);
+    }
+
+    function animateCountWithSuffix(el) {
+      const target = parseInt(el.dataset.count);
+      if (isNaN(target)) return;
+      const duration = 2000;
+      const start = performance.now();
+      const update = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target) + ' €';
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target + ' €';
+      };
+      requestAnimationFrame(update);
+    }
+
+    const dashCard = document.querySelector('.dashboard-card');
+    const ingresoTotal = document.querySelector('.ingreso-total-box');
+
+    function fillCountersImmediately(scope) {
+      if (!scope) return;
+      scope.querySelectorAll('[data-target]').forEach((el) => {
+        const target = parseInt(el.dataset.target, 10);
+        if (!isNaN(target)) el.textContent = target;
+      });
+      const total = scope.querySelector('[data-count]');
+      if (total) {
+        const t = parseInt(total.dataset.count, 10);
+        if (!isNaN(t)) total.textContent = t + ' €';
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const nums = entry.target.querySelectorAll('[data-target]');
+            nums.forEach(n => animateCount(n));
+            const total = entry.target.querySelector('[data-count]');
+            if (total) animateCountWithSuffix(total);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      if (dashCard) counterObserver.observe(dashCard);
+      if (ingresoTotal) counterObserver.observe(ingresoTotal);
+
+      // Fallback for mobile webviews where observer exists but may not trigger.
+      setTimeout(() => {
+        if (dashCard && dashCard.querySelector('[data-target]') && dashCard.querySelector('[data-target]').textContent === '0') {
+          fillCountersImmediately(dashCard);
+        }
+        if (ingresoTotal && ingresoTotal.querySelector('[data-count]') && ingresoTotal.querySelector('[data-count]').textContent.trim() === '0 €') {
+          fillCountersImmediately(ingresoTotal);
+        }
+      }, 1600);
+    } else {
+      fillCountersImmediately(dashCard);
+      fillCountersImmediately(ingresoTotal);
+    }
+
+    // ==================== BAR ANIMATIONS ====================
+    const barsSection = document.querySelector('.ingresos-visual');
+
+    if ('IntersectionObserver' in window) {
+      const barObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.bar-fill').forEach((bar, i) => {
+              setTimeout(() => {
+                bar.style.width = bar.dataset.width + '%';
+              }, i * 200);
+            });
+            barObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      if (barsSection) barObserver.observe(barsSection);
+
+      // Fallback for mobile webviews where observer exists but may not trigger.
+      setTimeout(() => {
+        if (!barsSection) return;
+        barsSection.querySelectorAll('.bar-fill').forEach((bar) => {
+          if (!bar.style.width || bar.style.width === '0%') {
+            bar.style.width = bar.dataset.width + '%';
+          }
+        });
+      }, 1600);
+    } else if (barsSection) {
+      barsSection.querySelectorAll('.bar-fill').forEach((bar) => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+
+    // ==================== PARALLAX ON HERO ====================
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const circle1 = document.querySelector('.hero-circle-1');
+      const circle2 = document.querySelector('.hero-circle-2');
+      if (circle1 && scrollY < window.innerHeight) {
+        circle1.style.transform = `translateY(${scrollY * 0.3}px)`;
+        circle2.style.transform = `translateY(${scrollY * 0.15}px)`;
+      }
+    }, { passive: true });
+
+    // ==================== SMOOTH NAV SCROLL ====================
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ==================== PROGRESS BAR ====================
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const pct = (scrolled / maxScroll) * 100;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // ==================== STEP HOVER HIGHLIGHT ====================
+    document.querySelectorAll('.step').forEach(step => {
+      step.addEventListener('mouseenter', () => step.classList.add('active-step'));
+      step.addEventListener('mouseleave', () => step.classList.remove('active-step'));
+    });
+
+    // ==================== PRODUCT CARD TILT EFFECT ====================
+    document.querySelectorAll('.product-card, .problem-card, .finca-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'transform 0.5s ease, box-shadow 0.35s ease';
+      });
+      card.addEventListener('mouseenter', () => {
+        card.style.transition = 'transform 0.1s ease, box-shadow 0.35s ease';
+      });
+    });
+  </script>
+</body>
+</html>

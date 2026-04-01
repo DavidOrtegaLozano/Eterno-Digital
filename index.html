@@ -55,11 +55,10 @@
       position: fixed;
       inset: 0;
       z-index: 20000;
+      display: grid;
+      place-items: center;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.22), transparent 30%),
-        radial-gradient(circle at 80% 85%, rgba(130,86,52,0.2), transparent 40%),
-        linear-gradient(180deg, #f7e9d9 0%, #efd9c2 50%, #e3c2a2 100%);
+      background: transparent;
       transition: opacity 0.7s ease, visibility 0.7s ease;
       perspective: 1600px;
     }
@@ -74,63 +73,24 @@
       position: absolute;
       inset: 0;
       transform-origin: 50% 50%;
-      transition: transform 1.6s cubic-bezier(0.2, 0.75, 0.25, 1), filter 1.6s ease;
+      transition: transform 1.7s cubic-bezier(0.2, 0.75, 0.25, 1), filter 1.7s ease;
       filter: drop-shadow(0 26px 36px rgba(40,20,8,0.2));
     }
 
     body.invitation-opening .fullscreen-envelope {
-      transform: scale(2.1);
+      transform: scale(2.35);
       filter: drop-shadow(0 34px 48px rgba(40,20,8,0.32));
     }
 
-    .envelope-surface {
+    .envelope-base {
       position: absolute;
       inset: 0;
-      background:
-        repeating-linear-gradient(30deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 8px),
-        linear-gradient(180deg, #f7ead9 0%, #ecd2b4 100%);
+      background: linear-gradient(180deg, #f4e4d0 0%, #e7c8a7 100%);
+      border-radius: 0;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.55),
+        inset 0 -16px 24px rgba(121,75,44,0.12);
       z-index: 1;
-    }
-
-    .envelope-pocket {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 62%;
-      background: linear-gradient(180deg, #efdbc7, #dfbf9c);
-      z-index: 2;
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.5);
-    }
-
-    .envelope-pocket::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(129,82,47,0.16), transparent 45%);
-      pointer-events: none;
-    }
-
-    .envelope-fold-left,
-    .envelope-fold-right {
-      position: absolute;
-      bottom: 0;
-      width: 52%;
-      height: 62%;
-      z-index: 3;
-      filter: drop-shadow(0 2px 4px rgba(108,70,38,0.15));
-    }
-
-    .envelope-fold-left {
-      left: 0;
-      background: linear-gradient(180deg, #f0ddca, #dcb895);
-      clip-path: polygon(0 0, 100% 50%, 0 100%);
-    }
-
-    .envelope-fold-right {
-      right: 0;
-      background: linear-gradient(180deg, #e8d0b8, #d5ad86);
-      clip-path: polygon(100% 0, 100% 100%, 0 50%);
     }
 
     .envelope-flap-top {
@@ -138,15 +98,16 @@
       left: 0;
       right: 0;
       top: 0;
-      height: 58%;
+      height: 56%;
       background: linear-gradient(180deg, #f9ecdd 0%, #e6c8a6 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transform-style: preserve-3d;
       backface-visibility: hidden;
-      z-index: 5;
-      transition: transform 1.2s cubic-bezier(0.25, 0.75, 0.3, 1), filter 1.2s ease;
+      z-index: 3;
+      transition: transform 5.45s cubic-bezier(0.25, 0.75, 0.3, 1), filter 5.45s ease;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      pointer-events: none;
     }
 
     .envelope-flap-top::before {
@@ -159,7 +120,7 @@
     }
 
     body.invitation-opening .envelope-flap-top {
-      transform: rotateX(-170deg) translateY(-1%);
+      transform: rotateX(-178deg) translateY(-1%);
       filter: drop-shadow(0 -14px 18px rgba(84,54,30,0.24));
     }
 
@@ -178,7 +139,7 @@
       z-index: 6;
       transition: opacity 0.35s ease;
       text-wrap: balance;
-      width: min(92vw, 900px);
+      width: min(90vw, 860px);
     }
 
     .invitation-hint {
@@ -201,7 +162,7 @@
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 53%;
+      top: 56%;
       transform: translate(-50%, -50%);
       width: 116px;
       height: 116px;
@@ -215,8 +176,8 @@
         inset 0 -8px 16px rgba(0,0,0,0.25);
       display: grid;
       place-items: center;
-      z-index: 7;
-      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.45s ease;
+      z-index: 10;
+      transition: transform 35s ease, box-shadow 35s ease, opacity 35s ease;
     }
 
     .wax-seal::before {
@@ -266,7 +227,7 @@
       }
 
       body.invitation-opening .fullscreen-envelope {
-        transform: scale(2.35);
+        transform: scale(2.55);
       }
 
       .wax-seal {
@@ -284,11 +245,7 @@
     }
 
     /* ==================== INVITATION CLICK FIX ==================== */
-    .envelope-surface,
-    .envelope-pocket,
-    .envelope-fold-left,
-    .envelope-fold-right,
-    .envelope-flap-top {
+    .envelope-base {
       pointer-events: none;
     }
 
@@ -1666,17 +1623,15 @@
     <!-- ==================== INVITATION OVERLAY ==================== -->
   <div class="invitation-overlay" id="invitationOverlay">
     <div class="fullscreen-envelope" id="fullscreenEnvelope">
-      <div class="envelope-surface"></div>
-      <div class="envelope-pocket"></div>
-      <div class="envelope-fold-left"></div>
-      <div class="envelope-fold-right"></div>
-      <div class="envelope-flap-top"></div>
-
-      <p class="invitation-intro">Una invitación para descubrir la experiencia</p>
+      <div class="envelope-base"></div>
+      <div class="envelope-flap-top">
+      </div>
 
       <button class="wax-seal" id="waxSeal" type="button" aria-label="Abrir invitación" onclick="openInvitation(event)">
         <span class="wax-seal-inner">Eterno<br>Digital</span>
       </button>
+
+      <p class="invitation-intro">Una invitación para descubrir la experiencia</p>
 
       <p class="invitation-hint">Pulsa el sello para abrir la invitación</p>
     </div>
@@ -2128,7 +2083,7 @@
       window.setTimeout(() => {
         bodyEl.classList.remove('invitation-locked');
         bodyEl.classList.add('invitation-open');
-      }, 100);
+      }, 1650);
     }
 
     window.openInvitation = openInvitation;
